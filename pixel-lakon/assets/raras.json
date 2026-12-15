@@ -1,0 +1,207 @@
+{
+  "title": "Warung Melati • Raras",
+  "style": "Tampak samping, grid 1 px, kontur berwarna terputus, lima kelompok warna dan aksen keemasan.",
+  "size": [
+    80,
+    80
+  ],
+  "pivot": [
+    40,
+    74
+  ],
+  "contentBox": [
+    10,
+    5,
+    70,
+    74
+  ],
+  "palette": [
+    "#251e35",
+    "#332841",
+    "#493854",
+    "#664b66",
+    "#91627a",
+    "#8e4352",
+    "#c36458",
+    "#ec9267",
+    "#ffc488",
+    "#ffdfa2",
+    "#702d46",
+    "#a22f47",
+    "#da4243",
+    "#f26345",
+    "#ff9863",
+    "#17263e",
+    "#203b52",
+    "#235769",
+    "#318084",
+    "#57aaa0",
+    "#a58990",
+    "#dfc5ac",
+    "#fff1cb",
+    "#a35038",
+    "#e58a2d",
+    "#ffcb43",
+    "#ffec81"
+  ],
+  "roles": {
+    "hair": [
+      0,
+      4
+    ],
+    "skin": [
+      5,
+      9
+    ],
+    "jacket": [
+      10,
+      14
+    ],
+    "skirt": [
+      15,
+      19
+    ],
+    "fabric": [
+      20,
+      22
+    ],
+    "brass": [
+      23,
+      26
+    ]
+  },
+  "identity": {
+    "right": "Jepit di sisi dekat. Tas terlihat di luar jaket.",
+    "left": "Jepit di sisi jauh. Rambut samping terurai, tali berubah arah, tas di balik badan."
+  },
+  "world": {
+    "size": [
+      336,
+      224
+    ],
+    "floor": 191,
+    "light": [
+      -1,
+      -1
+    ],
+    "moods": [
+      "pagi",
+      "senja",
+      "malam",
+      "hujan"
+    ]
+  },
+  "timing": {
+    "idle": 2880,
+    "walk": 960,
+    "run": 720,
+    "wave": 2560,
+    "brake": 240,
+    "depart": 240
+  },
+  "planted": [
+    "idle",
+    "walk",
+    "wave",
+    "brake",
+    "depart"
+  ],
+  "blackLimit": 25,
+  "outlineFraction": 0.45,
+  "cleanup": {
+    "maxRGB": 2,
+    "eraseSinglesOutside": true
+  },
+  "marks": [
+    {
+      "name": "kilau rambut",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        -4,
+        2
+      ],
+      "colors": [
+        "#91627a"
+      ]
+    },
+    {
+      "name": "puncak rambut",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        0,
+        0
+      ],
+      "colors": [
+        "#493854"
+      ]
+    },
+    {
+      "name": "hidung",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        9,
+        11
+      ],
+      "colors": [
+        "#ffdfa2"
+      ]
+    },
+    {
+      "name": "anting",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        0,
+        11
+      ],
+      "colors": [
+        "#ffec81"
+      ]
+    },
+    {
+      "name": "mata",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        6,
+        9
+      ],
+      "colors": [
+        "#251e35",
+        "#ffc488"
+      ]
+    },
+    {
+      "name": "jepit",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        -3,
+        7
+      ],
+      "colors": [
+        "#ffec81"
+      ],
+      "side": "right"
+    },
+    {
+      "name": "sisi terurai",
+      "anchor": "head",
+      "mirrorX": true,
+      "offset": [
+        -3,
+        7
+      ],
+      "colors": [
+        "#493854",
+        "#332841",
+        "#251e35",
+        "#664b66"
+      ],
+      "side": "left"
+    }
+  ]
+}

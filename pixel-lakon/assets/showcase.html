@@ -1,0 +1,147 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Sehari di Warung Melati · Pixel Lakon V4</title>
+<style>
+:root{color-scheme:dark;--bg:#142729;--paper:#fff1d1;--sub:#b8cfc5;--line:#365454;--amber:#ffc269;--mint:#90dfbb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--paper)}
+main{max-width:1190px;margin:auto;padding:24px 30px}header,.line,.buttons,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.line{justify-content:space-between}header{margin-bottom:18px}
+h1{margin:6px 0 0;font:normal clamp(28px,3.4vw,42px)/1.1 Georgia,serif;letter-spacing:-1px}
+h2,p{margin:0}h2{font-size:16px;font-weight:650}
+.eyebrow,.data,output{font:13px/1.5 Consolas,monospace}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--amber)}
+.sub,p{font-size:13px;color:var(--sub)}.data{color:var(--mint)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 306px;align-items:start;gap:22px}
+#stage{display:block;image-rendering:pixelated;width:100%;height:auto;background:#102223;border-radius:7px;outline:1px solid var(--line)}
+aside{display:grid;gap:12px}.block{border-radius:12px;padding:17px;background:#1c3536;border:1px solid var(--line)}.block>*+*{margin-top:13px}
+button,select{color:inherit;padding:8px 12px;background:#254443;border:1px solid #42625e;border-radius:7px;cursor:pointer;font:600 13px "Segoe UI",system-ui,sans-serif;min-height:37px}
+button[aria-pressed=true]{color:#183930;border-color:var(--mint);background:var(--mint)}button:hover,select:hover{border-color:var(--paper)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#play{color:#38240f;background:var(--amber);border-color:var(--amber);min-width:86px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pair button{text-align:left;display:flex;gap:8px;align-items:center}
+.dot{width:11px;height:11px;box-shadow:inset 0 -3px #13232833;border-radius:2px}
+#poses{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#poses button{font-size:12px;padding:7px 4px}#poses button:first-child{grid-column:span 3}
+#dir button{flex:1}.hud{margin-top:10px}.controls{margin-top:9px}
+input[type=range]{margin:0;width:100%;display:block;accent-color:var(--amber);cursor:pointer}
+#group{display:flex;align-items:center;justify-content:center;min-height:34px}.controls .exp{flex:1}
+#playhead{color:var(--amber)}.preview{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+#cel{display:block;width:100%;image-rendering:pixelated;background:#ddc7a1;border-radius:7px}
+#clip{font:normal 21px Georgia,serif;color:var(--paper);margin-bottom:6px}
+#legend{color:var(--sub);font-size:12px}.foot{border-top:1px solid var(--line);padding-top:13px;margin-top:18px}
+@media(max-height:820px) and (min-width:961px){main{max-width:1090px;padding:14px 24px}header{margin-bottom:14px}h1{font-size:32px}.board{gap:17px}.block{padding:14px}.block>*+*{margin-top:10px}}
+@media(max-width:960px){main{padding:18px}.board{display:block}aside{margin-top:18px;grid-template-columns:1fr 1fr}.preview{grid-column:1/-1;grid-template-columns:80px 1fr}.controls{gap:6px}}
+@media(max-width:580px){main{padding:15px 12px}aside{display:flex;flex-direction:column;gap:10px}.block{padding:13px}.preview{grid-template-columns:86px 1fr}header{margin-bottom:12px}.block>*+*{margin-top:10px}button,select{padding:6px 9px;font-size:12px;min-height:36px}.hud .sub{font-size:12px}#play{min-width:76px}.controls{gap:5px}.controls button{padding:6px 8px}header>.data{display:none}#playhead{font-size:12px}.foot{font-size:12px}.pair{grid-template-columns:repeat(4,1fr)}.pair button{justify-content:center;gap:5px;padding:5px 2px}.dot{width:8px;height:8px}}
+</style></head>
+<body><main><header><div><div class="eyebrow"><svg width="34" viewBox="0 0 21 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ef7257" d="M4 8V5H6V3H8V2H13V3H15V5H17V8Z"/><path fill="#ffca72" d="M0 9H21V10H0ZM4 11H17V12H4ZM8 13H13V14H8Z"/></svg>PIXEL LAKON &nbsp; / &nbsp; 04</div><h1>Sehari di Warung Melati</h1></div><span class="data">336 × 224 PX &nbsp; · &nbsp; 112 POSE RARAS</span></header>
+<div class="board">
+<section>
+<canvas id="stage" width="336" height="224" aria-label="Panggung interaktif Warung Melati"></canvas>
+<div class="line hud"><span class="sub" id="sceneLabel">Menyiapkan panggung…</span><output id="playhead"></output></div>
+<div id="group"><input id="seek" type="range" min="0" max="167" value="0" aria-label="Waktu adegan"></div>
+<div class="controls"><button id="play">▶ Putar</button><button id="back" aria-label="Satu frame mundur">◀</button><button id="next" aria-label="Satu frame maju">▶</button><button id="start">Awal</button>
+<select id="speed" aria-label="Kecepatan"><option value="0.25">¼×</option><option value="0.5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select><span class="exp"></span>
+<button id="still" title="Simpan gambar manual pada grid logis">PNG</button></div>
+</section>
+<aside>
+<div class="block"><div class="line"><h2>Suasana</h2><span class="data" id="sun"></span></div><div class="pair" id="looks"></div>
+<p>Ganti cahaya pada momen yang sama untuk melihat perubahan langit, etalase dan genangan.</p></div>
+<div class="block"><div class="line"><h2>Gerak Raras</h2><span class="data" id="position"></span></div>
+<div class="buttons" id="poses"></div>
+<div class="buttons" id="dir"><button id="left">← Kiri</button><button id="right">Kanan →</button></div>
+<p id="tip">Pilih gerakan untuk mencoba Raras dari kedua sisi.</p></div>
+<div class="block preview"><canvas id="cel" width="80" height="80" aria-label="Pose Raras dalam sel 80 × 80"></canvas>
+<div><div id="clip"></div><div class="data" id="timing"></div><div id="legend">Sel 80 × 80 · pivot 40, 74</div></div></div>
+</aside></div>
+<div class="line foot"><span class="sub">Spasi untuk putar atau jeda. Gunakan ← dan → untuk memeriksa tiap frame.</span><span class="data" id="source">ATLAS MANUAL &nbsp; / &nbsp; V4</span></div>
+</main>
+<script type="application/json" id="bundle">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), say=(id,s)=>$(id).textContent=s;
+const D=JSON.parse($('bundle').textContent),S=D.scene,stage=$('stage'),ctx=stage.getContext('2d'),cel=$('cel'),cc=cel.getContext('2d');
+ctx.imageSmoothingEnabled=cc.imageSmoothingEnabled=false;
+const actions={story:'Adegan lengkap',idle:'Diam',walk:'Jalan',run:'Lari',brake:'Berhenti',wave:'Sapa',depart:'Mulai'};
+const looks={pagi:['Pagi','#ffcf62'],senja:['Senja','#ed8054'],malam:['Malam','#877fda'],hujan:['Hujan','#66abcc']};
+let motion='story',side='raras',light='senja',stamp=0,time=0,playing=false,loaded=false;
+const fmt=val=>(val/1000).toFixed(2).replace('.',',');
+function put(id,name,fn,color){
+ const b=document.createElement('button');
+ if(color){const dot=document.createElement('span');dot.className='dot';dot.style.background=color;b.append(dot)}
+ b.append(document.createTextNode(name));b.onclick=fn;$(id).append(b)
+}
+function state(id,i){Array.from($(id).children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
+async function unpack(group){await Promise.all(Object.keys(group).map(async key=>{let a=new Image();a.src=group[key];await a.decode();group[key]=a}))}
+function index(key){
+ const tag=D.actors[side].meta.frameTags.find(t=>t.name===key);
+ const frames=D.actors[side].frames.slice(tag.from,tag.to+1);
+ let end=0;const start=frames.map(f=>{const n=end;end+=f.duration;return n});
+ return {frames,start,length:end,tag}
+}
+function cells(){
+ if(motion==='story')return {start:S.frames.map(f=>f.ms),length:S.loopMs};
+ return index(motion)
+}
+function draw(){
+ if(!loaded)return;
+ const series=cells(),t=time%series.length,idx=series.start.filter(ms=>ms<=t).length-1;
+ const story=motion==='story',n=story?idx:Math.floor(time/80)%S.frames.length;
+ const row=S.frames[n],a=D.stages[light], clip=story?row.clip:motion, k=story?row.pose:idx;
+ const sprite=index(clip),f=sprite.frames[k],r=f.frame,d=side==='raras'?1:-1;
+ let [x,y]=row.pivot;
+ if(!story){
+    const speed=sprite.tag.speedPxPerSec;
+    x=134;
+    if(speed>0){const steps=Math.floor(time/series.length)*series.length+series.start[idx];x=(((134+d*Math.round(steps*speed/1000)+30)%396)+396)%396-30}
+    if(clip==='brake')x+=[-2,0,0][k]*d;
+    if(clip==='depart')x+=[0,0,1][k]*d
+ }
+ ctx.drawImage(a.melati,0,0);
+ for(const key of ['flag','cat','vendor']){
+    const tr=S.tracks[key], [w,h]=tr.cell,i=row[key];
+    ctx.drawImage(D.props[key],i%tr.columns*w,Math.floor(i/tr.columns)*h,w,h,...tr.position,w,h)
+ }
+ const p=story?row.shadow:clip==='walk'?[11,10,8,7,8,10][k%6]:clip==='run'?[12,11,10,9,7,6][k%6]:8;
+ ctx.fillStyle='#553445';ctx.fillRect(x-p,y-1,p*2,1);ctx.fillRect(x-p-5,y,p*2+9,1);ctx.fillRect(x-p+1,y+1,p*2-4,1);
+ ctx.fillStyle='#422938';ctx.fillRect(x-p+2,y,p*2-4,1);
+ const pivot=D.actors[side].meta.pivot;
+ ctx.drawImage(a[side],r.x,r.y,r.w,r.h,x-pivot.x,y-pivot.y,r.w,r.h);
+ cc.clearRect(0,0,80,80);cc.drawImage(a[side],r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+ for(const group of ['udara',light]){
+    if(!D.effects[group])continue;
+    const fx=D.effects[group][n];
+    for(let i=0;i<fx.length;i+=4){ctx.fillStyle='#'+fx[i+3].toString(16).padStart(6,'0');ctx.fillRect(fx[i],fx[i+1],fx[i+2],1)}
+ }
+ state('looks',Object.keys(looks).indexOf(light));state('poses',Object.keys(actions).indexOf(motion));state('dir',side==='raras'?1:0);
+ $('left').disabled=$('right').disabled=story;
+ $('seek').max=series.start.length-1;$('seek').value=idx;
+ say('sceneLabel',looks[light][0]+'  ·  '+(story?'Frame '+String(idx).padStart(3,'0'):actions[motion]+' · '+(d>0?'kanan':'kiri')));
+ say('playhead',fmt(series.start[idx])+' / '+fmt(series.length)+' dtk');say('sun',light==='hujan'?'Gerimis':light==='pagi'?'Cerah':light==='senja'?'Sore':'Bulan');
+ say('tip',story?'Pilih gerakan untuk mencoba Raras dari kedua sisi.':'Gerak terpilih diulang untuk ditinjau. Gunakan tombol arah untuk berganti sisi.');
+ say('position','x '+x+' · y '+y);
+ say('clip',actions[clip]);say('timing',(k+1)+' / '+sprite.frames.length+'  ·  '+f.duration+' ms');
+}
+function pause(){playing=false;say('play','▶ Putar')}
+function toggle(){if(!loaded)return;if(playing){pause();return}playing=true;stamp=performance.now();say('play','Ⅱ Jeda')}
+function loop(now){if(playing){time+=Math.max(0,Math.min(160,now-stamp))*+$('speed').value;stamp=now;draw()}requestAnimationFrame(loop)}
+function reset(){time=0;stamp=performance.now();draw()}
+function jump(k){pause();const c=cells();time=c.start[(k+c.start.length)%c.start.length];draw()}
+function step(delta){
+ const c=cells(),i=+$('seek').value,round=Math.floor(time/c.length);
+ pause();time=round*c.length+c.start[(i+delta+c.start.length)%c.start.length];
+ if(i+delta>=c.start.length)time+=c.length;
+ if(i+delta<0)time=round?time-c.length:time;
+ draw()
+}
+Object.entries(looks).forEach(([key,[name,color]])=>put('looks',name,()=>{light=key;draw()},color));
+Object.entries(actions).forEach(([key,name])=>put('poses',name,()=>{motion=key;if(key==='story')side='raras';reset()}));
+$('play').onclick=toggle;$('next').onclick=()=>step(1);$('back').onclick=()=>step(-1);
+$('seek').oninput=()=>jump(+$('seek').value);$('start').onclick=()=>{pause();reset()};
+$('left').onclick=()=>{side='raras_kiri';draw()};$('right').onclick=()=>{side='raras';draw()};
+$('still').onclick=()=>{if(!loaded)return;pause();const a=document.createElement('a');a.download='lakon_'+light+'_'+motion+'_'+$('seek').value+'.png';a.href=stage.toDataURL();a.click()};
+document.onkeydown=e=>{if(e.target.closest('input,select'))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
+document.onvisibilitychange=()=>{if(document.hidden)pause()};
+Promise.all([unpack(D.props),...Object.values(D.stages).map(unpack)]).then(()=>{
+ loaded=true;draw();requestAnimationFrame(loop);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)toggle()
+}).catch(e=>{say('sceneLabel','Gagal membuka atlas. Buka file di peramban terbaru.');console.error(e)})
+</script></body></html>
