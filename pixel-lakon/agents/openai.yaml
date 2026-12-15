@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Lakon V4"
+  short_description: "Gambar pixel art manual, uji pose dan koreksi transisi"
+  default_prompt: "Gunakan $pixel-lakon untuk membuat aset pixel art manual, menjaga konsistensi dua arah, memeriksa transisi dan mengekspor atlas game. Gunakan Imagegen hanya sebagai acuan."
