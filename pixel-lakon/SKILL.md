@@ -11,6 +11,7 @@ Jawab dalam bahasa pengguna. Hasilkan gambar orisinal yang terbaca pada ukuran p
 
 - Untuk karakter, kostum atau proyek baru, mulai dari [panduan seni dan ciri tetap](references/arah-seni.md). Kunci model sebelum menyusun seluruh animasi.
 - Untuk idle, berjalan, berlari, gestur atau revisi gerak, gunakan [anatomi dan kontak](references/gerak.md) serta [peralihan pose](references/transisi.md).
+- Untuk detail wajah, perubahan ekspresi, gerak seluruh tubuh, dialog atau lompatan, ikuti [contoh Sekar dan audit gerak](references/ekspresi.md). Pisahkan kunci gerak dari gambar, periksa ekspresi pada sprite asli, lalu periksa ulang maksud pose dalam siluet.
 - Untuk tileset, bangunan, potret, UI, objek, air, hujan, pencahayaan dan cutscene, gunakan [dunia 2D](references/dunia.md) dan bagian lingkungan di panduan seni.
 - Untuk membandingkan konsep, menelaah hasil lama atau meninjau perubahan, pakai [pemeriksaan visual](references/perbandingan.md). Dalam audit saja, laporkan temuan lebih dahulu dan jaga sumber tetap utuh.
 - Untuk pengemasan dan uji engine, ikuti [kontrak ekspor](references/ekspor.md). Bedakan hasil uji data, kompilasi, pengujian di editor dan pengujian pada perangkat.
@@ -39,6 +40,7 @@ Gunakan [model Raras](assets/raras.json) sebagai contoh kontrak. Buat model baru
 - Simpan pengambilan awal tanpa garis bantu. Gunakan kamera tetap, satu transformasi seragam pada salinan acuan dan sedikitnya satu titik pengujian terpisah. Pertahankan komposisi saat membandingkan iterasi. Hindari pelacakan ulang yang menutupi kesalahan tumpuan.
 - Jalankan scripts/audit.py dengan model karakter yang cocok. Periksa ukuran, alpha, warna, piksel terpencil, tepi gelap, lantai dan detail terkunci. Gunakan --repair hanya untuk koreksi yang diizinkan dalam model. Tinjau hasil candidate/ dan laporan. Jangan menimpa master. Bila koreksi berasal dari kode, perbaiki juga sumber penggambar.
 - Gunakan scripts/check_contacts.py untuk memeriksa kaki menapak, lalu scripts/retake.py pada jendela transisi. Uji perubahan vertikal kaki dan perjalanan tangan. Terapkan hanya kandidat yang lulus dan telah ditinjau. Jika gagal, pertahankan versi sebelumnya, gambar ulang kunci yang bermasalah lalu jalankan kembali. Jangan melonggarkan batas hanya untuk meluluskan tes.
+- Bila model mendefinisikan `motion`, jalankan `scripts/audit_motion.py SUMBER MODEL.json TUJUAN_BARU`. Periksa rentang ruas, fase melayang dan perbedaan piksel mata/mulut sesuai spesifikasi karakter. Gunakan [model Sekar](assets/sekar.json) sebagai contoh.
 - Tinjau 1×, pembesaran bulat, siluet, latar terang dan gelap, kedua orientasi, tempo normal, lambat dan satu frame per langkah. Periksa awal, akhir, jeda, sambungan serta klip sekali putar. Sertakan contoh sebelum dan sesudah untuk revisi penting. Periksa ulang pose yang terkena edit beserta dua tetangganya.
 - Jalankan scripts/compare.py pada PNG asli dengan kamera dan waktu sejajar. Bandingkan gerak dalam pencahayaan tetap. Tinjau perubahan warna dan suasana secara terpisah. Metrik bersifat diagnostik. Hindari memberi skor estetika atau deteksi AI.
 - Verifikasi ekspor dan buka hasil akhir. Cantumkan nomor frame, masalah, koreksi, bukti uji ulang dan keterbatasan. Saat masukan tidak memuat pose atau titik yang diperlukan, lakukan pemeriksaan yang masih mungkin dan jelaskan cakupan bukti.
@@ -54,6 +56,8 @@ python SKILL_ROOT/scripts/audit.py gambar SKILL_ROOT/assets/raras.json cek_model
 python SKILL_ROOT/scripts/export_sprites.py gambar/design.json hasil --zoom 4
 python SKILL_ROOT/scripts/engine_check.py hasil/raras.json cek_atlas
 ~~~
+
+Untuk membangun kedua arah Sekar beserta animasi wajah dan tubuh, atlas, laporan QA dan penampil offline, gunakan `python SKILL_ROOT/scripts/sekar_study.py hasil_sekar` lalu buka `hasil_sekar/index.html`.
 
 Untuk mereproduksi demonstrasi lengkap, gunakan perintah pertama di bawah di tempat kosong. Hilangkan --movie bila FFmpeg tidak tersedia. Perintah kedua khusus untuk skema panggung contoh. Perintah ketiga membutuhkan konfigurasi dan acuan yang disiapkan sesuai panduan perbandingan.
 

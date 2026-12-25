@@ -11,6 +11,7 @@ cek_*/
 audit_*/
 dist/
 *.log
+review/
 
 
 

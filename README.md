@@ -8,9 +8,13 @@
 
 **An AI-agent skill for producing original 2D pixel-art game characters with natural, anatomically-planned animation — hand-placed pixels, measured motion QA, and engine-ready sprite atlases for Godot and Unity.**
 
-![Pixel Lakon preview — Raras at Warung Melati](preview/hero.gif)
+![Sekar — full-body animation and a close-up of the same frames](preview/sekar-acting.gif)
 
-> 🚧 **In development.** Pixel Lakon V4 is a working skill with a complete showcase character and scene. A game built with this skill is currently in development and not yet released. APIs, folder layout, and asset contracts may still change.
+**New: [Sekar](#character-study-sekar-a-flower-courier)** · 144 poses · 6 animations · 2 directions
+
+[Download the interactive viewer](https://github.com/raidemshogun00-eng/pixel-lakon/raw/refs/heads/main/preview/sekar.html) and open the HTML file offline to inspect the face and body together.
+
+> 🚧 **In development.** The Sekar preview builds on V4's Raras and Warung Melati showcase. APIs, folder layout, and asset contracts may still change.
 
 ## Why Pixel Lakon?
 
@@ -25,7 +29,30 @@ AI image generation is fast at single pictures and bad at animation sets: faces 
 | Output | Loose images | PNG poses, sheet, GIF, atlas JSON, palette, engine readers |
 | Reproducibility | Prompt-dependent | Rebuild verified file-for-file without reference images |
 
+## Character study: Sekar, a flower courier
+
+![Sekar: idle, conversation, surprise, walk, run and jump](preview/sekar-poses.png)
+
+Sekar has 72 cels per side on a 160 × 160 grid. Hand gestures, sleeve folds,
+the ponytail, hip pouch and shoe angles follow the body keys. The talking and
+surprised poses use a three-quarter face; walk and run use a profile. The two
+atlases preserve the side of the flower and pouch. [Watch the acting study](preview/sekar-acting.gif).
+
+```sh
+python pixel-lakon/scripts/sekar_study.py dist/Sekar
+python -m unittest discover -s tests -v
+```
+
+Open `dist/Sekar/index.html` offline to step through poses, inspect the face
+at the same instant, switch sides and overlay joints. See the [acting guide](pixel-lakon/references/ekspresi.md)
+for timing, limitations and editable sources. The separate Nano Banana 3
+concept sheet is a visual reference only. No concept pixels enter the build.
+The QA checks measure painted facial states, segment lengths, flight and
+flat-foot contact. Editor playback and device performance remain unverified.
+
 ## Showcase: Raras at Warung Melati
+
+![Raras at Warung Melati](preview/hero.gif)
 
 The bundled example is an original character and scene created for this project — Raras (short bob, red jacket, teal skirt, yellow bag), Bu Sari the shopkeeper, and Warung Melati, a small Indonesian neighborhood shop shown in four moods: morning, dusk, night, and rain.
 
@@ -107,7 +134,8 @@ Honest limits: in-editor playback in Unity/Godot and on-device Android performan
 
 - [ ] Verify playback inside Godot 4 and Unity editors; check foot contact in-engine
 - [ ] Walk ↔ run transitions with left and right support
-- [ ] More clips (sit, talk, carry) and a second showcase character
+- [x] Second character study with a talk cycle (Sekar)
+- [ ] Sit and carry clips
 - [ ] English translation of the skill references
 - [ ] Example game vertical slice built with the skill (in development)
 

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sekar · Pixel Lakon</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fbf5e7;--ink:#1d3735;--rust:#aa3c27;--line:#c6c6ac}
+body{background:var(--paper);color:var(--ink);font:16px system-ui,sans-serif;margin:0}
+main{width:min(960px,95%);margin:auto;padding:18px 0 24px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-top:4px solid var(--ink);padding:12px 0}
+h1{font: bold clamp(32px,5vw,50px)/1 Georgia,serif;margin:0;letter-spacing:-2px}
+small,.label,output{font:bold 12px/1.5 Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:48px;fill:#eb5d34}
+.label{color:var(--rust)}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px system-ui;min-height:38px;padding:6px 13px;border-radius:6px}
+button:hover{background:#f4dfb2}button:focus-visible{outline:3px solid #f5812b;outline-offset:1px}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+nav{gap:4px;margin:3px 0 10px}nav button{flex:1;white-space:nowrap}
+nav button[aria-pressed=true]{color:var(--ink);background:#ffc545;border-color:#dda137}
+section{display:grid;grid-template-columns:5fr 4fr;border:1px solid var(--ink);border-radius:10px;overflow:hidden}
+article{position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;isolation:isolate}
+.full{background:#b6d1c5}
+.face{background:#284448;color:#fff0d3;border-left:1px solid var(--ink)}
+.light .full{background:#fae5c1}.light .face{background:#d6a289;color:var(--ink)}
+canvas{display:block;image-rendering:pixelated;max-width:100%}
+#body{width:480px}#face{width:384px}
+article small{position:absolute;top:10px;left:12px}
+.controls{padding:12px 0}
+#play{min-width:82px}output{font-variant-numeric:tabular-nums;min-width:136px;text-align:center}
+#frames{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+#frames button{padding:0;border-radius:4px;background:#efe7d4;overflow:hidden}
+#frames button[aria-pressed=true]{border-color:var(--rust);background:#ffdb8c;box-shadow:inset 0 -4px var(--rust)}
+footer{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+@media(max-width:750px){
+ main{padding:8px 0}header{gap:6px}header small{font-size:10px}
+ #frames{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .row{gap:4px}nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ article small{font-size:9px;top:3px;left:5px}button{padding:6px 8px}
+ .controls{justify-content:center}footer{font-size:12px}
+}
+@media(min-width:751px) and (max-height:815px){
+ main{width:min(95%,840px);padding:6px 0}
+ header{padding:5px 0;border-width:3px}h1{font-size:30px}
+ .brand svg{width:40px}.label{font-size:10px}
+ nav{margin:0 0 6px}.controls{padding:6px 0}
+ #body{width:320px}#face{width:256px}
+ footer{margin-top:6px;padding-top:4px}
+}
+</style>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M20 1h8v4h4v11h8v-2h4v4h4v8h-4v4H34v4h4v9h-5v4h-6v-4h-4v-6h-2v6h-5v4H9v-4H5v-8h5v-5H4v-4H0V16h5v-3h6v3h5V5h4z"/>
+        <path fill="#ffcf4e" d="M19 18h10v4h3v6h-4v4h-9v-4h-4v-6h4z"/>
+      </svg>
+      <div><small class="label">Pixel Lakon &nbsp; / &nbsp; 02</small><h1>Sekar</h1></div>
+    </div>
+    <div class="row">
+      <button id="left" aria-pressed="false">← Kiri</button><button id="right" aria-pressed="true">Kanan →</button>
+    </div>
+  </header>
+  <nav aria-label="Animasi"></nav>
+  <section>
+    <article class="full"><small>Pose</small><canvas id="body" width="480" height="480" aria-label="Animasi Sekar seluruh tubuh"></canvas></article>
+    <article class="face"><small>Ekspresi</small><canvas id="face" width="384" height="480" aria-label="Detail wajah dari frame yang sama"></canvas></article>
+  </section>
+  <div class="row controls">
+    <div class="row">
+      <button id="prev" aria-label="Frame sebelumnya">◀</button><button id="play">Jeda</button>
+      <button id="next" aria-label="Frame berikutnya">▶</button><output></output>
+    </div>
+    <div class="row">
+      <button id="slow" aria-pressed="false">½×</button><button id="bones" aria-pressed="false">Sendi</button>
+      <button id="mask" aria-pressed="false">Siluet</button><button id="color" aria-pressed="false">Latar</button>
+    </div>
+  </div>
+  <div id="frames" aria-label="Pilih frame"></div>
+  <footer><span id="info"></span><span>Spasi: putar / jeda &nbsp; · &nbsp; ← →: geser satu frame</span></footer>
+</main>
+<script>
+"use strict";
+const data=/*PACK*/null;
+const $=s=>document.querySelector(s), labels={idle:"Diam",talk:"Bicara",surprise:"Terkejut",walk:"Jalan",run:"Lari",jump:"Lompat"};
+let side="right",clip="talk",index=0,ms=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=performance.now(), rows=[], tag, sheet, poses;
+const pressed=b=>b.getAttribute("aria-pressed")==="true";
+const set=(b,v)=>b.setAttribute("aria-pressed",String(v));
+function paint(canvas,rect,x,y,w,h) {
+  const ctx=canvas.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(sheet,rect.x+x,rect.y+y,w,h,0,0,canvas.width,canvas.height);
+  if (pressed($("#mask"))) {
+    ctx.globalCompositeOperation="source-in";
+    ctx.fillStyle="#182038";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.globalCompositeOperation="source-over";
+  }
+  return ctx;
+}
+function show() {
+  const r=rows[index], j=poses[clip+"_"+String(index).padStart(2,"0")];
+  const ctx=paint($("#body"),r.frame,0,0,160,160);
+  ctx.globalCompositeOperation="destination-over";
+  ctx.fillStyle="#386b633b";ctx.fillRect(0,450,480,2);
+  ctx.beginPath();ctx.ellipse(240,452,80,7,0,0,Math.PI*2);ctx.fill();
+  ctx.globalCompositeOperation="source-over";
+  if(pressed($("#bones"))) {
+    for (const key of ["arm_far","leg_far","arm_near","leg_near"]) {
+      const chain=j[key].slice(0,3);
+      ctx.strokeStyle=key.endsWith("near")?"#97fcff":"#ff87b5";ctx.lineWidth=3;
+      ctx.beginPath(); for(const [x,y] of chain)ctx.lineTo(x*3+1,y*3+1);ctx.stroke();
+      ctx.fillStyle="#152630";
+      for(const [x,y] of chain){ctx.beginPath();ctx.arc(x*3+1,y*3+1,5,0,Math.PI*2);ctx.fill();ctx.stroke()}
+    }
+  }
+  paint($("#face"),r.frame,j.head[0]-32,j.head[1]-10,64,80);
+  $("output").textContent=`${String(index+1).padStart(2,"0")} / ${rows.length} · ${r.duration} ms`;
+  $("#play").textContent=playing?"Jeda":"Putar";
+  [...$("#frames").children].forEach((b,i)=>set(b,i===index));
+}
+function select(reset=true) {
+  if(reset){index=0;ms=0}
+  const pack=data[side];sheet=pack.image;poses=pack.poses;
+  tag=pack.atlas.meta.frameTags.find(t=>t.name===clip);
+  rows=pack.atlas.frames.slice(tag.from,tag.to+1);
+  $("#info").textContent=`${rows.reduce((a,f)=>a+f.duration,0)} ms · ${tag.loop?"Berulang":"Sekali putar"} · ${+tag.speedPxPerSec.toFixed(2)} px/detik`;
+  for(const b of $("nav").children)set(b,b.value===clip);
+  for(const s of ["left","right"])set($("#"+s),s===side);
+  $("#frames").replaceChildren();
+  rows.forEach((r,i)=>{
+    const b=document.createElement("button"),c=document.createElement("canvas");
+    c.width=c.height=160;b.setAttribute("aria-label","Frame "+(i+1));b.append(c);
+    paint(c,r.frame,0,0,160,160);b.onclick=()=>seek(i);$("#frames").append(b);
+  });
+  show();
+}
+function seek(i){index=(i+rows.length)%rows.length;playing=false;ms=0;show()}
+function toggle(){
+  if(!playing&&!tag.loop&&index===rows.length-1){index=0;ms=0}
+  playing=!playing;show();
+}
+function animate(now){
+  if(playing){
+    ms+=Math.min(150,now-last)*(pressed($("#slow")) ? 0.5 : 1);
+    while(ms>=rows[index].duration){
+      ms-=rows[index].duration;
+      if(index<rows.length-1)index++;
+      else if(tag.loop)index=0;
+      else {playing=false;ms=0}
+      show();
+    }
+  }
+  last=now;requestAnimationFrame(animate);
+}
+async function init(){
+  await Promise.all(Object.values(data).map(p=>{
+    p.image=new Image();p.image.src="data:image/png;base64,"+p.png;return p.image.decode();
+  }));
+  for(const [key,label] of Object.entries(labels)){
+    const b=document.createElement("button");b.value=key;b.textContent=label;
+    b.onclick=()=>{clip=key;select()};$("nav").append(b);
+  }
+  for(const s of ["left","right"])$("#"+s).onclick=()=>{side=s;select(false)};
+  for(const id of ["slow","bones","mask","color"]){
+    const b=$("#"+id);b.onclick=()=>{
+      set(b,!pressed(b));document.body.classList.toggle("light",pressed($("#color")));
+      if(id==="mask")select(false);else show();
+    }
+  }
+  $("#prev").onclick=()=>seek(index-1);$("#next").onclick=()=>seek(index+1);$("#play").onclick=toggle;
+  document.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();seek(index+(e.key==="ArrowRight"?1:-1))}
+    if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
+  };
+  select();last=performance.now();requestAnimationFrame(animate);
+}
+init();
+</script>
+</html>

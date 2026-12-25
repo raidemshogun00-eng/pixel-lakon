@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Sekar
+
+- Second character with two views, 144 cels, six clips and a joint overlay.
+- Added a full-body and facial acting guide, offline viewer, motion contract,
+  regeneration tests and a test for broken limbs, sliding and lost blinks.
+- The original Raras artwork and atlas format are unchanged.
+
 ## V4 — Warung Melati (current, in development)
 
 - Two true directions: 56 left-facing poses redrawn instead of mirrored

@@ -1,0 +1,39 @@
+{
+  "title": "Sekar • kurir bunga",
+  "size": [160, 160],
+  "pivot": [80, 150],
+  "contentBox": [5, 2, 155, 150],
+  "palette": [
+    "#201d35", "#2d2949", "#443855", "#615170", "#88789a",
+    "#703340", "#a15244", "#cf7653", "#e58e5d", "#f4a86c", "#ffca86",
+    "#773739", "#ad4a25", "#d76e1f", "#f59f17", "#ffc835", "#ffe577", "#fff1a6",
+    "#16283b", "#193b48", "#20545a", "#2d7170", "#479285", "#80b89b",
+    "#77283d", "#b83436", "#ed5140", "#ff8561",
+    "#957589", "#d3b19c", "#fbe5bd", "#fff8dc"
+  ],
+  "roles": {"hair":[0,4],"skin":[5,10],"jacket":[11,17],"pants":[18,23],"ribbon":[24,27],"cotton":[28,31]},
+  "identity": {
+    "right":"Bunga di pelipis kanan, tahi lalat di bawah mata kanan, kantong kulit di pinggang kanan.",
+    "left":"Sisi tanpa bunga, poni panjang di depan telinga. Kantong berada di sisi jauh.",
+    "both":"Kuncir tinggi berpita merah, anting emas, jaket kuning, celana hijau, sepatu koral."
+  },
+  "planted": ["idle", "talk", "surprise", "walk"],
+  "motion": {
+    "bones": {"arm": [[19,21],[17,20]], "leg": [[26,30],[25.5,30]]},
+    "flight": {"run":[4,5,10,11], "jump":[5,6,7]},
+    "features": [
+      {"track":"mouth", "clip":"talk", "anchor":"head", "box":[5,25,12,30], "minVariants":4},
+      {"track":"lid", "clip":"idle", "anchor":"head", "box":[-2,16,6,21], "minVariants":3}
+    ]
+  },
+  "marks": [
+    {"name":"crown","anchor":"head","mirrorX":true,"offset":[0,0],"colors":["#443855"]},
+    {"name":"earring","anchor":"head","mirrorX":true,"offset":[-8,24],"colors":["#fff1a6"]},
+    {"name":"flower","anchor":"head","side":"right","offset":[-10,12],"colors":["#ffc835"]},
+    {"name":"side part","anchor":"head","side":"left","mirrorX":true,"offset":[-10,12],"colors":["#2d2949"]},
+    {"name":"blush","anchor":"head","mirrorX":true,"offset":[0,23],"colors":["#cf7653"]},
+    {"name":"sleeve cap","anchor":"shoulder","mirrorX":true,"offset":[0,-3],"colors":["#ffe577"]},
+    {"name":"knee panel","anchor":"knee","mirrorX":true,"offset":[0,0],"colors":["#2d7170"]},
+    {"name":"ankle","anchor":"ankle","mirrorX":true,"offset":[0,0],"colors":["#ed5140"]}
+  ]
+}
